@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Advanced Sports Analytics</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="particles-bg" id="particles-js"></div>
+    
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="logo-text">
+                    <h2>NEXUS</h2>
+                    <p>Predictive Engine</p>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" onclick="switchSport('football', this)">
+                    <i class="fa-solid fa-futbol"></i>
+                    <span>Football</span>
+                </button>
+                <button class="nav-item" onclick="switchSport('basketball', this)">
+                    <i class="fa-solid fa-basketball"></i>
+                    <span>Basketball</span>
+                </button>
+                <button class="nav-item" onclick="switchSport('f1', this)">
+                    <i class="fa-solid fa-flag-checkered"></i>
+                    <span>Formula 1</span>
+                </button>
+                <button class="nav-item" onclick="switchSport('cricket', this)">
+                    <i class="fa-solid fa-baseball-bat-ball"></i>
+                    <span>Cricket</span>
+                </button>
+                <button class="nav-item" onclick="switchSport('baseball', this)">
+                    <i class="fa-solid fa-baseball"></i>
+                    <span>Baseball</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="model-status">
+                    <div class="status-indicator active"></div>
+                    <span>Models Online</span>
+                </div>
+                <p>v2.0 Conference Edition</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <header class="glass-header">
+                <div class="header-text">
+                    <h1 id="current-sport-title">Football Analytics</h1>
+                    <p>Powered by advanced machine learning models trained on decades of historical data</p>
+                </div>
+
+            </header>
+
+            <main>
+                <!-- H2H Match Predictor -->
+                <section class="glass-card match-predict-section reveal">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-bolt"></i> Match Outcome Prediction</h2>
+                        <span class="badge">Real-time Inference</span>
+                    </div>
+                    
+                    <div class="match-arena">
+                        <div class="team-selector home-side">
+                            <label><i class="fa-solid fa-house"></i> Home Entity</label>
+                            <div class="select-wrapper">
+                                <select id="home-team-select"></select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="vs-badge">
+                            <button class="predict-action-btn" onclick="predictMatch()" id="predict-btn">
+                                <span class="btn-text">PREDICT</span>
+                                <i class="fa-solid fa-microchip"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="team-selector away-side">
+                            <label><i class="fa-solid fa-plane"></i> Away Entity</label>
+                            <div class="select-wrapper">
+                                <select id="away-team-select"></select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="match-results" class="results-container hidden">
+                        <div class="prediction-dashboard">
+                            <div class="prob-visualizer">
+                                <h3>Win Probability Matrix</h3>
+                                <div class="probability-bars">
+                                    <div class="prob-bar-wrapper home">
+                                        <div class="prob-label">Home <span id="home-prob-text">0%</span></div>
+                                        <div class="prob-bar"><div class="fill neon-green" id="home-prob-fill"></div></div>
+                                    </div>
+                                    <div class="prob-bar-wrapper draw" id="draw-bar-container">
+                                        <div class="prob-label">Draw <span id="draw-prob-text">0%</span></div>
+                                        <div class="prob-bar"><div class="fill neon-yellow" id="draw-prob-fill"></div></div>
+                                    </div>
+                                    <div class="prob-bar-wrapper away">
+                                        <div class="prob-label">Away <span id="away-prob-text">0%</span></div>
+                                        <div class="prob-bar"><div class="fill neon-red" id="away-prob-fill"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="h2h-insights">
+                                <h3>Historical Head-to-Head</h3>
+                                <div class="insight-stats">
+                                    <div class="stat-box">
+                                        <span class="stat-value" id="h2h-total">0</span>
+                                        <span class="stat-label">Total Matches</span>
+                                    </div>
+                                    <div class="h2h-distribution">
+                                        <div class="dist-item"><span id="h2h-home" class="text-green">0</span><br><small id="h2h-home-name">Home</small></div>
+                                        <div class="dist-item"><span id="h2h-draw" class="text-yellow">0</span><br><small>Draws</small></div>
+                                        <div class="dist-item"><span id="h2h-away" class="text-red">0</span><br><small id="h2h-away-name">Away</small></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="split-layout">
+                    <!-- MVP Predictor -->
+                    <section class="glass-card mvp-section reveal delay-1">
+                        <div class="section-header space-between">
+                            <h2><i class="fa-solid fa-trophy"></i> <span id="mvp-title">MVP Prediction</span></h2>
+                            <div class="select-wrapper mini">
+                                <select id="mvp-season-select" class="season-dropdown"></select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+                        <p class="subtitle" id="mvp-subtitle">Neural network projection based on historical multi-dimensional data</p>
+                        
+                        <button class="secondary-btn glow-effect" onclick="predictMVP()">
+                            <i class="fa-solid fa-ranking-star"></i> Run Player Analysis
+                        </button>
+                        
+                        <div id="mvp-results" class="mvp-list hidden mt-4">
+                            <!-- Chart Canvas for MVP -->
+                            <div class="chart-container" style="position: relative; height:250px; width:100%">
+                                <canvas id="mvpChart"></canvas>
+                            </div>
+                            <div id="mvp-cards-container"></div>
+                        </div>
+                    </section>
+
+                    <!-- Season Topper & Table -->
+                    <section class="glass-card table-section reveal delay-2">
+                        <div class="section-header space-between">
+                            <h2><i class="fa-solid fa-table-list"></i> <span id="table-title">Simulated Season</span></h2>
+                            <div class="select-wrapper mini">
+                                <select id="table-season-select" class="season-dropdown"></select>
+                                <i class="fa-solid fa-chevron-down select-icon"></i>
+                            </div>
+                        </div>
+                        <p class="subtitle" id="table-subtitle">Monte Carlo simulation of season outcomes</p>
+                        
+                        <button class="secondary-btn glow-effect" onclick="predictTable()">
+                            <i class="fa-solid fa-laptop-code"></i> Simulate Season
+                        </button>
+                        
+                        <div class="table-container hidden mt-4" id="table-results">
+                            <table id="season-table" class="premium-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Team</th>
+                                        <th>W</th>
+                                        <th>D</th>
+                                        <th>L</th>
+                                        <th>Pts/Wins</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Table rows go here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Particles JS -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
